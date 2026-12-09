@@ -2,8 +2,47 @@
 
 Versions follow [semantic versioning](https://semver.org/): a new major
 version changes the API, a minor one adds to it, a patch fixes or speeds up
-code without API changes. Every release states the nam2c code generator
-version it was generated with (`VERSION`, `MANIFEST.json`).
+code without API changes.
+
+## 2.1.0
+
+The Cortex-M7 and Cortex-A76 engines are unchanged in API and output.
+
+**The `simd` engine**
+
+- `engines/simd`: an engine with the same API, for AArch64 and
+  ARMv7 NEON, x86-64 (SSE2, AVX and AVX2 + FMA, chosen at run time),
+  WebAssembly simd128 and plain C. It takes any block size up to its maximum.
+- Its `prewarm` finds the settled state directly, in about the time of one
+  frame, and `nam_a2*_prewarm_constant(inst, x)` does the same for an input
+  held at `x` and returns the settled output. A header that has it defines
+  `NAM_A2*_HAS_PREWARM_CONSTANT`.
+
+**NeuralAmpModelerCore**
+
+- `adapters/nam-core`: an engine as a NeuralAmpModelerCore `DSP`
+  (`nam_a2_engine::create_dsp`), and `nam_a2_engine::install()` to make it
+  core's A2 implementation through `nam::a2::set_factory`.
+
+**Accuracy**
+
+- `reference/`: the A2 model in scalar C, in double precision.
+- `test/accuracy`: every engine against the reference, at every block size
+  and through resets, capture switches and two interleaved instances, over
+  seven captures of each model and three random weight sets. An engine
+  passes when its error is within 12 dB (ESR) and a factor of 4 (peak) of
+  the model evaluated in float32.
+
+**Benchmarks**
+
+- `bench/host` times any engine on the machine it runs on, `bench/a2_fast`
+  times NeuralAmpModelerCore's A2 fast path the same way, and
+  `bench/report.sh` prints both as the table `bench/results` records.
+
+**Building**
+
+- `CMakeLists.txt`: `nam_a2::engine`, `nam_a2::namb` and `nam_a2::nam_core`
+  for projects that add the repository as a subdirectory.
 
 ## 2.0.0
 
@@ -21,7 +60,7 @@ First release as a repository. Upgrading from the 1.x tarball: see
   instances can run, sharing captures.
 - `nam_a2*_init(inst, weights, state)`, `nam_a2*_set_weights`,
   `nam_a2*_load_weights(dst, w, n)`.
-- Generated prewarm: `nam_a2*_prewarm(inst)` and `NAM_A2*_PREWARM_SAMPLES`.
+- Prewarm: `nam_a2*_prewarm(inst)` and `NAM_A2*_PREWARM_SAMPLES`.
 
 **Block size**
 

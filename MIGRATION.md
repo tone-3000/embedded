@@ -1,10 +1,9 @@
 # Migrating from 1.x
 
-1.x is the engine package shipped as a tarball (`nam2c_engines_m7_a76`,
-`nam_model.{c,h}` per engine). The engines' processing is the same in 2.0,
-and the outputs are identical. What
-changed is who owns the memory: the engines no longer have file-scope
-statics, so you can run several instances and place every buffer yourself.
+1.x is the engine package shipped as a tarball (`nam_model.{c,h}` per
+engine). The processing and the output are the same in 2.x. What changed is
+who owns the memory: the engines have no file-scope statics, so you can run
+several instances and place every buffer yourself.
 
 ## Names
 
@@ -36,7 +35,7 @@ static nam_a2lite_t         inst;
 static nam_a2lite_state_t   state;
 nam_a2lite_load_weights(&weights, w, n);
 nam_a2lite_init(&inst, &weights, &state);
-nam_a2lite_prewarm(&inst);                 /* generated; NAM_A2LITE_PREWARM_SAMPLES */
+nam_a2lite_prewarm(&inst);                 /* NAM_A2LITE_PREWARM_SAMPLES of silence */
 nam_a2lite_process(&inst, in, out, n);
 nam_a2lite_reset(&inst);
 nam_a2lite_prewarm(&inst);
@@ -59,8 +58,8 @@ static nam_a2lite_t         inst    DTCM;  /* was the NAM_DTCM head buffers and 
 static nam_a2lite_state_t   state;         /* AXI SRAM, as before */
 ```
 
-The total sizes are about the same as before (see the README's placement
-table). Products with both models can overlay the two engines' structs in
+The total sizes are about the same as before (see the placement table in
+`engines/cortex-m7/README.md`). Products with both models can overlay the two engines' structs in
 unions, as `example/a2_engine.c` does, and need the A2-Full sizes only once.
 
 ## Block size
@@ -77,4 +76,4 @@ unions, as `example/a2_engine.c` does, and need the A2-Full sizes only once.
 
 On the Daisy Seed (Cortex-M7) the 2.0 engines are 0.4-1.8% faster than the
 1.x ones. On the Cortex-A76, A2-Full is unchanged within measurement
-noise and A2-Lite is about 1% slower. Details in the README.
+noise and A2-Lite is about 1% slower. CHANGELOG.md has the figures.

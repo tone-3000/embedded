@@ -7,7 +7,7 @@
 #
 # BLOCK sets both the benchmark's block size and the engines' compile-time
 # settings: NAM_A2*_BLOCK_HINT (tile shapes) and NAM_A2*_MAX_BUFFER_SIZE.
-# Measurements in the README: GCC 13, -O3 -ffast-math -mcpu=cortex-a76.
+# Measurements in engines/cortex-a76/README.md: GCC 13, -O3 -ffast-math -mcpu=cortex-a76.
 set -e
 cd "$(dirname "$0")"
 CC=${CC:-gcc}

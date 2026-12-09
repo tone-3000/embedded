@@ -19,6 +19,21 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Accuracy test (the reference, then every engine against it)
+        run: make -C test/accuracy check-all
+      - name: SIMD engines build without warnings, and as plain C
+        run: |
+          for f in engines/simd/a2lite/nam_a2lite.c engines/simd/a2full/nam_a2full.c; do
+            cc -std=c99 -O2 -Wall -Wextra -Werror -c $f -o /dev/null
+            cc -std=c99 -O2 -Wall -Wextra -Werror -DNAM_A2_SIMD_SCALAR -c $f -o /dev/null
+          done
+          make -C test/accuracy check TARGET=simd DEFS=-DNAM_A2_SIMD_SCALAR
+      - name: CMake targets build, for each engine
+        run: |
+          for engine in simd cortex-a76 cortex-m7; do
+            cmake -S . -B build-cmake-$engine -DNAM_A2_ENGINE=$engine
+            cmake --build build-cmake-$engine
+          done
       - name: example check-all (both targets, both models, against the references)
         run: make -C example check-all
       - name: Cortex-M7 benchmark output check (host build)
