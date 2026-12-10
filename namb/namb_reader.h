@@ -2,7 +2,7 @@
  * namb_reader.h — minimal C reader for the .namb binary model format.
  *
  * Enough of the format to feed the A2 engines: validate the container, confirm
- * the file describes the model shape the engine was generated for, and hand
+ * the file describes the model shape the engine runs, and hand
  * back a pointer to the weights.
  *
  * What it deliberately does NOT do: build a model. The full loader
@@ -84,7 +84,7 @@ namb_status_t namb_parse(const void* data, size_t size, namb_model_t* out);
 namb_status_t namb_verify_crc(const void* data, size_t size);
 
 /*
- * Confirm the parsed model is the shape an engine was generated for: WaveNet,
+ * Confirm the parsed model is the shape an engine runs: WaveNet,
  * 1 input channel, one layer array of 23 layers, head kernel 16, and
  *   A2-Lite: 3 channels / 3 bottleneck, 1,871 weights
  *   A2-Full: 8 channels / 8 bottleneck, 12,146 weights

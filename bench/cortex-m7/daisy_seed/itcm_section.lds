@@ -1,4 +1,4 @@
-	/* Run the generated model's code from zero-wait ITCM. The
+	/* Run the engine's code from zero-wait ITCM. The
 	   firmware copies it from QSPI flash at startup (bench_main.cpp). The
 	   first 8 bytes are skipped so no function sits at address 0. */
 	.itcmram_text :

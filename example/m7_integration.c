@@ -15,7 +15,7 @@
  * Use the same NAM_*_MAX_BUFFER_SIZE in every file that includes an engine
  * header. This sketch supports both models through a2_engine.c; a product
  * with one model can call that engine directly instead (see its header and
- * a2_engine.c). See the README, "Cortex-M7 integration", for placement.
+ * a2_engine.c). See engines/cortex-m7/README.md for placement.
  */
 #include <stdint.h>
 

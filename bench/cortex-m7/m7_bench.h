@@ -1,4 +1,4 @@
-/* Board-agnostic Cortex-M7 benchmark for the generated NAM engines.
+/* Board-agnostic Cortex-M7 benchmark for the NAM A2 engines.
  *
  * Your board port supplies the five hooks below, calls m7_bench_load() once
  * with the capture (.namb) and then m7_bench_run().
