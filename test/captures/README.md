@@ -14,6 +14,6 @@ amplifier is here twice, as its A2-Lite and its A2-Full capture.
 | `jcm-*.namb` | Marshall JCM800 |
 
 They are the demo models of TONE3000's
-[neural-amp-modeler-wasm](https://github.com/tone-3000/neural-amp-modeler-wasm)
-player (`ui/public/models`), converted with `nam2namb --slim 0` (A2-Lite) and
+[nam-wasm](https://github.com/tone-3000/nam-wasm)
+player (`library/models`), converted with `nam2namb --slim 0` (A2-Lite) and
 `nam2namb --slim 0.75` (A2-Full).

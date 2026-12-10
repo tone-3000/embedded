@@ -6,7 +6,7 @@
 #
 # NAM is an A2 capture as TONE3000 distributes it; LITE_NAMB and FULL_NAMB are
 # the same capture's two models (default: the deluxe capture in test/captures,
-# whose .nam is in the neural-amp-modeler-wasm repository).
+# whose .nam is in the nam-wasm repository).
 
 ROOT      := ../../..
 TARGET    ?= simd

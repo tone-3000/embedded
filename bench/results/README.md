@@ -28,8 +28,8 @@ CORE=/path/to/NeuralAmpModelerCore NAM=/path/to/deluxe-a2.nam bench/report.sh
 ```
 
 prints a machine's table: `a2_fast`, then every engine that runs there. `NAM`
-is the deluxe capture's `.nam` from the neural-amp-modeler-wasm repository
-(`ui/public/models`); `CORE` is a checkout with its submodules. Without them
+is the deluxe capture's `.nam` from the nam-wasm repository
+(`library/models`); `CORE` is a checkout with its submodules. Without them
 the table has the engines only. `CC` and `CXX` choose the compiler.
 
 Run it on an idle machine on mains power, and check that the processor was
