@@ -31,8 +31,8 @@ weights/*.namb, test/golden_*_output.raw
 
 test/captures/*.namb
 
-  The demo models of TONE3000's neural-amp-modeler-wasm player
-  (https://github.com/tone-3000/neural-amp-modeler-wasm), converted to .namb
+  The demo models of TONE3000's nam-wasm player
+  (https://github.com/tone-3000/nam-wasm), converted to .namb
   with nam2namb.
 
 namb/namb_reader.{c,h}

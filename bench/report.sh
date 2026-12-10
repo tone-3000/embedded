@@ -9,7 +9,7 @@
 #
 # ns per sample, best of 7 runs over 10 s of audio, at 16- and 64-frame
 # blocks, with the deluxe capture in test/captures. NAM is that capture's
-# .nam, from the neural-amp-modeler-wasm repository (ui/public/models).
+# .nam, from the nam-wasm repository (library/models).
 # Run it on an idle machine.
 set -e
 cd "$(dirname "$0")"
